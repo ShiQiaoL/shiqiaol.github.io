@@ -16,7 +16,7 @@ python -m http.server 8000
 | `index.html` | 首页（个人介绍、联系方式、研究兴趣） |
 | `research.html` | 研究方向 |
 | `publications.html` | 论文列表（自动同步 Google Scholar） |
-| `style.css` | 唯一样式表，含深色模式 |
+| `style.css` | 唯一样式表，浅色学术风格 |
 | `assets/` | 头像、CV、favicon |
 | `scripts/update_scholar.py` | 抓取并生成 publications 块 |
 | `.github/workflows/update_scholar.yml` | 每周六自动同步 |
