@@ -37,7 +37,6 @@
                     <a href="index.html">About</a>
                     <a aria-current="page" href="research.html">Research</a>
                     <a href="publications.html">Publications</a>
-                    <a href="assets/xiaoqing-liu-cv.html">CV</a>
                 </nav>
             </div>
         </header>
@@ -45,58 +44,36 @@
         <main id="main-content" class="site-main">
             <section class="page-intro">
                 <p class="page-kicker">Research</p>
-                <h1>Research Program</h1>
-                <p class="page-subtitle">Atomistic simulation, machine learning, and computational materials design.</p>
-                <p>I work on computational methods that make atomic-scale modeling more reliable for complex energy materials. The common thread is validation: models should not only fit data, but also support stable simulation, interpretable mechanisms, and reproducible materials screening.</p>
+                <h1>Research</h1>
+                <p class="page-subtitle">Computational materials science for energy materials.</p>
+                <p>I combine density functional theory, molecular simulation, and machine learning to study materials where interfaces, defects, and chemical complexity matter.</p>
             </section>
 
-            <section class="content-section research-list">
-                <article class="research-entry">
-                    <p class="entry-number">01</p>
-                    <h2>Fine-tuning universal machine-learned interatomic potentials</h2>
-                    <p>I study how pre-trained atomistic foundation models can be adapted to specific materials systems without sacrificing transferability or simulation stability. This includes benchmarking training strategies, optimizer effects, and long-timescale molecular dynamics performance.</p>
-                    <p class="entry-meta">Representative methods: MACE, NequIP, CHGNet, PyTorch fine-tuning, validation across structures and trajectories.</p>
+            <section class="content-section visual-grid visual-grid-large">
+                <article class="visual-card">
+                    <img src="assets/research-mlip.svg" alt="Schematic of atoms connected by a machine learning potential graph">
+                    <div>
+                        <p class="entry-number">01</p>
+                        <h2>Machine-learned interatomic potentials</h2>
+                        <p>Fine-tuning and evaluating universal atomistic models for realistic materials systems, with emphasis on stability and transferability.</p>
+                    </div>
                 </article>
-
-                <article class="research-entry">
-                    <p class="entry-number">02</p>
-                    <h2>Catalysis and reaction mechanism modeling</h2>
-                    <p>I use density functional theory and computational screening to investigate adsorption energetics, active-site behavior, and reaction pathways in electrocatalytic and photocatalytic materials. My goal is to connect atomic-scale descriptors with catalytic performance.</p>
-                    <p class="entry-meta">Representative topics: OER, ORR, hydrogen evolution, single-atom catalysts, heterostructured photocatalysts.</p>
+                <article class="visual-card">
+                    <img src="assets/research-catalysis.svg" alt="Schematic of molecules reacting on a catalytic surface">
+                    <div>
+                        <p class="entry-number">02</p>
+                        <h2>Catalysis and photocatalysis</h2>
+                        <p>Using first-principles calculations and screening to connect active-site structure with reaction energetics and mechanism.</p>
+                    </div>
                 </article>
-
-                <article class="research-entry">
-                    <p class="entry-number">03</p>
-                    <h2>Battery interfaces and ionic transport</h2>
-                    <p>My research examines how local structure, chemistry, and defects shape transport and stability in battery materials. I am especially interested in solid-state interfaces, interface reconstruction, and the role of atomistic AI models in extending accessible simulation scales.</p>
-                    <p class="entry-meta">Representative systems: solid-state batteries, Li-S chemistry, heterointerfaces, defect-mediated transport.</p>
+                <article class="visual-card">
+                    <img src="assets/research-battery.svg" alt="Schematic of ions moving across a battery interface">
+                    <div>
+                        <p class="entry-number">03</p>
+                        <h2>Battery interfaces</h2>
+                        <p>Modeling ionic transport, interfacial reconstruction, and stability in solid-state and chemically heterogeneous battery materials.</p>
+                    </div>
                 </article>
-
-                <article class="research-entry">
-                    <p class="entry-number">04</p>
-                    <h2>Reproducible computational workflows</h2>
-                    <p>Beyond individual applications, I care about workflow design: dataset preparation, automated evaluation, HPC execution, and structured visualization. I value research pipelines that are transparent, reusable, and easy for others to build on.</p>
-                    <p class="entry-meta">Representative tools: Python automation, SLURM workflows, data curation, publication-ready scientific visualization.</p>
-                </article>
-            </section>
-
-            <section class="content-section two-column">
-                <div>
-                    <h2>Scientific Questions</h2>
-                    <ul class="plain-list">
-                        <li>How can universal atomistic models be adapted to specialized materials systems without losing reliability?</li>
-                        <li>Which descriptors best connect local structure, electronic response, and catalytic performance?</li>
-                        <li>How do interfaces, defects, and chemical heterogeneity control stability and transport?</li>
-                    </ul>
-                </div>
-                <div>
-                    <h2>Outputs</h2>
-                    <ul class="plain-list">
-                        <li>Validated simulation workflows for MLIPs and DFT-based screening</li>
-                        <li>Datasets and benchmarks for realistic materials environments</li>
-                        <li>Mechanistic analysis for catalysis, photocatalysis, and battery interfaces</li>
-                    </ul>
-                </div>
             </section>
 
         </main>
@@ -106,7 +83,6 @@
                 <a href="index.html">About</a>
                 <a href="research.html">Research</a>
                 <a href="publications.html">Publications</a>
-                <a href="assets/xiaoqing-liu-cv.html">CV</a>
             </nav>
             <p>&copy; 2026 Xiaoqing Liu</p>
         </footer>
