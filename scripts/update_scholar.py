@@ -6,6 +6,7 @@ import os
 import re
 import sys
 import textwrap
+import time
 from collections import OrderedDict
 from dataclasses import dataclass
 from pathlib import Path
@@ -18,6 +19,12 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLICATIONS_FILE = ROOT / "publications.html"
 START_MARKER = "<!-- AUTO-GENERATED:START -->"
 END_MARKER = "<!-- AUTO-GENERATED:END -->"
+DEFAULT_FETCH_ATTEMPTS = 2
+DEFAULT_RETRY_SECONDS = 30
+
+
+class ScholarFetchError(RuntimeError):
+    """Raised when Google Scholar is unavailable after retrying."""
 
 
 @dataclass(frozen=True)
@@ -91,6 +98,49 @@ def fetch_publications(scholar_id: str) -> list[Publication]:
         reverse=True,
     )
     return publications
+
+
+def parse_positive_int(name: str, default: int) -> int:
+    raw_value = os.getenv(name, "").strip()
+    if not raw_value:
+        return default
+    try:
+        value = int(raw_value)
+    except ValueError as exc:
+        raise RuntimeError(f"{name} must be an integer.") from exc
+    if value < 1:
+        raise RuntimeError(f"{name} must be at least 1.")
+    return value
+
+
+def fetch_publications_with_retries(scholar_id: str) -> list[Publication]:
+    attempts = parse_positive_int("SCHOLAR_FETCH_ATTEMPTS", DEFAULT_FETCH_ATTEMPTS)
+    retry_seconds = parse_positive_int("SCHOLAR_FETCH_RETRY_SECONDS", DEFAULT_RETRY_SECONDS)
+    last_error: Exception | None = None
+
+    for attempt in range(1, attempts + 1):
+        try:
+            print(f"Fetching Google Scholar publications, attempt {attempt}/{attempts}.")
+            return fetch_publications(scholar_id)
+        except Exception as exc:  # pragma: no cover - network-dependent path
+            last_error = exc
+            print(f"Scholar fetch attempt {attempt}/{attempts} failed: {exc}", file=sys.stderr)
+            if attempt < attempts:
+                time.sleep(retry_seconds)
+
+    raise ScholarFetchError(f"Google Scholar fetch failed after {attempts} attempts.") from last_error
+
+
+def allow_fetch_failure() -> bool:
+    value = os.getenv("ALLOW_SCHOLAR_FETCH_FAILURE", "").strip().lower()
+    if value in {"1", "true", "yes", "on"}:
+        return True
+    if value in {"0", "false", "no", "off"}:
+        return False
+
+    # Scheduled GitHub-hosted runners are prone to Scholar rate limiting.
+    # Manual runs should still fail loudly so configuration problems are visible.
+    return os.getenv("GITHUB_EVENT_NAME", "").strip().lower() == "schedule"
 
 
 def build_scholarly_article_jsonld(item: Publication) -> str:
@@ -177,7 +227,25 @@ def update_publications_page(generated_html: str) -> bool:
 
 def main() -> int:
     scholar_id = require_env("SCHOLAR_ID")
-    publications = fetch_publications(scholar_id)
+
+    try:
+        publications = fetch_publications_with_retries(scholar_id)
+    except ScholarFetchError as exc:
+        if allow_fetch_failure():
+            print(
+                f"Scholar fetch unavailable; leaving {PUBLICATIONS_FILE.name} unchanged. Reason: {exc}",
+                file=sys.stderr,
+            )
+            return 0
+        raise
+
+    if not publications:
+        message = "Google Scholar returned zero publications; leaving the existing page unchanged."
+        if allow_fetch_failure():
+            print(message, file=sys.stderr)
+            return 0
+        raise RuntimeError(message)
+
     generated_html = render_publications(publications)
     changed = update_publications_page(generated_html)
 

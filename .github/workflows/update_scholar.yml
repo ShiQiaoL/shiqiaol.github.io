@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  issues: write
 
 concurrency:
   group: scholar-update
@@ -16,6 +15,10 @@ concurrency:
 jobs:
   update-publications:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      SCHOLAR_FETCH_ATTEMPTS: "2"
+      SCHOLAR_FETCH_RETRY_SECONDS: "30"
 
     steps:
       - name: Checkout repository
@@ -32,8 +35,10 @@ jobs:
           pip install "scholarly==1.7.11"
 
       - name: Update publications from Google Scholar
+        timeout-minutes: 10
         env:
           SCHOLAR_ID: ${{ secrets.SCHOLAR_ID }}
+          ALLOW_SCHOLAR_FETCH_FAILURE: ${{ github.event_name == 'schedule' }}
         run: python scripts/update_scholar.py
 
       - name: Commit and push changes
@@ -48,17 +53,3 @@ jobs:
           git add publications.html
           git commit -m "Update publications from Google Scholar"
           git push
-
-      - name: Notify on failure
-        if: failure()
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
-            await github.rest.issues.create({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              title: `Scholar update failed: ${new Date().toISOString().slice(0, 10)}`,
-              body: `The scheduled Google Scholar sync failed.\n\nWorkflow run: ${runUrl}\n\nCommon causes: scholarly library API changes, Google Scholar rate-limiting, or invalid SCHOLAR_ID secret.`,
-              labels: ['automation', 'bug']
-            });

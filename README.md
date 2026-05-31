@@ -31,7 +31,7 @@ SCHOLAR_ID=<id> python scripts/update_scholar.py
 
 Windows PowerShell：`$env:SCHOLAR_ID = "<id>"` 然后运行。
 
-CI 在 GitHub Actions 中每周六（UTC 0:00）自动跑，使用仓库 secret `SCHOLAR_ID`。失败时会自动开 issue 通知。
+CI 在 GitHub Actions 中每周六（UTC 0:00）自动跑，使用仓库 secret `SCHOLAR_ID`。定时任务遇到 Google Scholar 限流时会保留现有页面并跳过更新；手动触发仍会明确失败，方便排查配置问题。
 
 ## Google 搜索可发现性 — 部署后清单
 
