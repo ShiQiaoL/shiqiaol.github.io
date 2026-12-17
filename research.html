@@ -6,6 +6,7 @@
     <meta name="description" content="Research portfolio of Xiaoqing Liu (刘晓庆) in computational materials science, machine-learned interatomic potentials, catalysis, and battery materials.">
     <meta name="author" content="Xiaoqing Liu">
     <meta name="robots" content="index, follow">
+    <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://shiqiaol.github.io/research.html">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -13,79 +14,74 @@
     <meta property="og:title" content="Research | Xiaoqing Liu 刘晓庆">
     <meta property="og:description" content="Research portfolio of Xiaoqing Liu (刘晓庆) in computational materials science, machine-learned interatomic potentials, catalysis, and battery materials.">
     <meta property="og:url" content="https://shiqiaol.github.io/research.html">
-    <meta property="og:image" content="https://shiqiaol.github.io/assets/xiaoqing-liu-portrait.jpg">
+    <meta property="og:image" content="https://shiqiaol.github.io/assets/og-card.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Research | Xiaoqing Liu 刘晓庆">
     <meta name="twitter:description" content="Research portfolio of Xiaoqing Liu (刘晓庆) in computational materials science, machine-learned interatomic potentials, catalysis, and battery materials.">
-    <meta name="twitter:image" content="https://shiqiaol.github.io/assets/xiaoqing-liu-portrait.jpg">
+    <meta name="twitter:image" content="https://shiqiaol.github.io/assets/og-card.jpg">
     <title>Research | Xiaoqing Liu 刘晓庆</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="site-shell">
-        <header class="site-header">
-            <div class="site-header-inner">
-                <a class="site-title" href="index.html">
-                    <strong>Xiaoqing Liu</strong>
-                    <span>LIU XIAOQING | 刘晓庆</span>
-                </a>
-                <nav class="site-nav" aria-label="Primary">
-                    <a href="index.html">About</a>
-                    <a aria-current="page" href="research.html">Research</a>
-                    <a href="publications.html">Publications</a>
-                </nav>
-            </div>
-        </header>
-
-        <main id="main-content" class="site-main">
-            <section class="page-intro">
-                <p class="page-kicker">Research</p>
-                <h1>Research</h1>
-                <p class="page-subtitle">Computational materials science for energy materials.</p>
-                <p>I combine density functional theory, molecular simulation, and machine learning to study materials where interfaces, defects, and chemical complexity matter.</p>
-            </section>
-
-            <section class="content-section visual-grid visual-grid-large">
-                <article class="visual-card">
-                    <img src="assets/research-mlip.svg" alt="Schematic of atoms connected by a machine learning potential graph">
-                    <div>
-                        <p class="entry-number">01</p>
-                        <h2>Machine-learned interatomic potentials</h2>
-                        <p>Fine-tuning and evaluating universal atomistic models for realistic materials systems, with emphasis on stability and transferability.</p>
-                    </div>
-                </article>
-                <article class="visual-card">
-                    <img src="assets/research-catalysis.svg" alt="Schematic of molecules reacting on a catalytic surface">
-                    <div>
-                        <p class="entry-number">02</p>
-                        <h2>Catalysis and photocatalysis</h2>
-                        <p>Using first-principles calculations and screening to connect active-site structure with reaction energetics and mechanism.</p>
-                    </div>
-                </article>
-                <article class="visual-card">
-                    <img src="assets/research-battery.svg" alt="Schematic of ions moving across a battery interface">
-                    <div>
-                        <p class="entry-number">03</p>
-                        <h2>Battery interfaces</h2>
-                        <p>Modeling ionic transport, interfacial reconstruction, and stability in solid-state and chemically heterogeneous battery materials.</p>
-                    </div>
-                </article>
-            </section>
-
-        </main>
-
-        <footer class="site-footer">
-            <nav class="footer-nav" aria-label="Footer">
+    <header class="site-header">
+        <div class="wrap">
+            <a class="site-name" href="index.html">Xiaoqing Liu</a>
+            <nav class="site-nav" aria-label="Primary">
                 <a href="index.html">About</a>
-                <a href="research.html">Research</a>
+                <a aria-current="page" href="research.html">Research</a>
                 <a href="publications.html">Publications</a>
             </nav>
-            <p>&copy; 2026 Xiaoqing Liu</p>
-        </footer>
-    </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="wrap">
+        <h1>Research</h1>
+        <p class="page-intro">I combine density functional theory, molecular simulation, and machine learning to study materials where interfaces, defects, and chemical complexity matter.</p>
+
+        <section class="theme" id="mlip" aria-labelledby="mlip-title">
+            <h2 id="mlip-title">Machine-learned interatomic potentials</h2>
+            <p>Fine-tuning and evaluating universal atomistic models for realistic materials systems, with emphasis on stability and transferability.</p>
+            <h3>Selected papers</h3>
+            <ul class="papers">
+                <li><a href="https://doi.org/10.1063/5.0299305" target="_blank" rel="noopener noreferrer">Fine-tuning universal machine-learned interatomic potentials: A tutorial on methods and applications</a><span class="src"><em>Journal of Applied Physics</em> 139, 041101 (2026)</span></li>
+                <li><a href="https://doi.org/10.1088/3050-287X/ae5078" target="_blank" rel="noopener noreferrer">Beyond Adam: disentangling optimizer effects in the fine-tuning of atomistic foundation models</a><span class="src"><em>AI for Science</em> 2, 015004 (2026)</span></li>
+                <li><a href="https://doi.org/10.1038/s41524-025-01728-w" target="_blank" rel="noopener noreferrer">Modeling crystal defects using defect informed neural networks</a><span class="src"><em>npj Computational Materials</em> 11, 229 (2025)</span></li>
+                <li><a href="https://doi.org/10.1038/s41467-024-52378-3" target="_blank" rel="noopener noreferrer">Scalable crystal structure relaxation using an iteration-free deep generative model with uncertainty quantification</a><span class="src"><em>Nature Communications</em> 15, 8148 (2024)</span></li>
+            </ul>
+        </section>
+
+        <section class="theme" id="catalysis" aria-labelledby="catalysis-title">
+            <h2 id="catalysis-title">Catalysis and photocatalysis</h2>
+            <p>Using first-principles calculations and screening to connect active-site structure with reaction energetics and mechanism.</p>
+            <h3>Selected papers</h3>
+            <ul class="papers">
+                <li><a href="https://doi.org/10.1039/D4TA07683D" target="_blank" rel="noopener noreferrer">High-throughput computation and machine learning screening of van der Waals heterostructures for Z-scheme photocatalysis</a><span class="src"><em>Journal of Materials Chemistry A</em> 13, 5649–5660 (2025)</span></li>
+                <li><a href="https://doi.org/10.1002/idm2.12176" target="_blank" rel="noopener noreferrer">Polar materials for photocatalytic applications: A critical review</a><span class="src"><em>Interdisciplinary Materials</em> 3, 530–564 (2024)</span></li>
+                <li><a href="https://doi.org/10.1021/acscatal.3c02315" target="_blank" rel="noopener noreferrer">Data-driven discovery of transition metal dichalcogenide-based Z-scheme photocatalytic heterostructures</a><span class="src"><em>ACS Catalysis</em> 13, 9936–9945 (2023)</span></li>
+                <li><a href="https://doi.org/10.1073/pnas.2218040120" target="_blank" rel="noopener noreferrer">Promote electroreduction of CO<sub>2</sub> via catalyst valence state manipulation by surface-capping ligand</a><span class="src"><em>Proceedings of the National Academy of Sciences</em> 120, e2218040120 (2023)</span></li>
+            </ul>
+        </section>
+
+        <section class="theme" id="battery" aria-labelledby="battery-title">
+            <h2 id="battery-title">Battery interfaces</h2>
+            <p>Modeling ionic transport, interfacial reconstruction, and stability in solid-state and chemically heterogeneous battery materials.</p>
+            <h3>Selected papers</h3>
+            <ul class="papers">
+                <li><a href="https://arxiv.org/abs/2601.17847" target="_blank" rel="noopener noreferrer">An AI-ready fine-tuning framework for accurate machine-learning interatomic potentials in solid-solid battery interfaces</a><span class="src">Preprint, arXiv:2601.17847 (2026)</span></li>
+                <li><a href="https://doi.org/10.1039/D4EE01885K" target="_blank" rel="noopener noreferrer">Revisiting the unified principle for single-atom electrocatalysts in the sulfur reduction reaction: from liquid to solid-state electrolytes</a><span class="src"><em>Energy &amp; Environmental Science</em> 17, 6034–6045 (2024)</span></li>
+                <li><a href="https://doi.org/10.1016/j.apsusc.2021.151550" target="_blank" rel="noopener noreferrer">Novel CuTe monolayer as promising anode material for Na-ion batteries: A theoretical study</a><span class="src"><em>Applied Surface Science</em> 573, 151550 (2022)</span></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>&copy; 2026 Xiaoqing Liu</span>
+            <a href="mailto:liuxiaoq1994@gmail.com">liuxiaoq1994@gmail.com</a>
+        </div>
+    </footer>
 </body>
 </html>

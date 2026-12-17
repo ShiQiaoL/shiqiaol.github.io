@@ -6,6 +6,7 @@
     <meta name="description" content="Publications and academic profile of Xiaoqing Liu (刘晓庆), synchronized from Google Scholar.">
     <meta name="author" content="Xiaoqing Liu">
     <meta name="robots" content="index, follow">
+    <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://shiqiaol.github.io/publications.html">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -13,48 +14,40 @@
     <meta property="og:title" content="Publications | Xiaoqing Liu 刘晓庆">
     <meta property="og:description" content="Publications and academic profile of Xiaoqing Liu (刘晓庆), synchronized from Google Scholar.">
     <meta property="og:url" content="https://shiqiaol.github.io/publications.html">
-    <meta property="og:image" content="https://shiqiaol.github.io/assets/xiaoqing-liu-portrait.jpg">
+    <meta property="og:image" content="https://shiqiaol.github.io/assets/og-card.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Publications | Xiaoqing Liu 刘晓庆">
     <meta name="twitter:description" content="Publications and academic profile of Xiaoqing Liu (刘晓庆), synchronized from Google Scholar.">
-    <meta name="twitter:image" content="https://shiqiaol.github.io/assets/xiaoqing-liu-portrait.jpg">
+    <meta name="twitter:image" content="https://shiqiaol.github.io/assets/og-card.jpg">
     <title>Publications | Xiaoqing Liu 刘晓庆</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+    <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="site-shell">
-        <header class="site-header">
-            <div class="site-header-inner">
-                <a class="site-title" href="index.html">
-                    <strong>Xiaoqing Liu</strong>
-                    <span>LIU XIAOQING | 刘晓庆</span>
-                </a>
-                <nav class="site-nav" aria-label="Primary">
-                    <a href="index.html">About</a>
-                    <a href="research.html">Research</a>
-                    <a aria-current="page" href="publications.html">Publications</a>
-                </nav>
-            </div>
-        </header>
+    <header class="site-header">
+        <div class="wrap">
+            <a class="site-name" href="index.html">Xiaoqing Liu</a>
+            <nav class="site-nav" aria-label="Primary">
+                <a href="index.html">About</a>
+                <a href="research.html">Research</a>
+                <a aria-current="page" href="publications.html">Publications</a>
+            </nav>
+        </div>
+    </header>
 
-        <main id="main-content" class="site-main">
-            <section class="page-intro">
-                <p class="page-kicker">Publications</p>
-                <h1>Publication List</h1>
-                <p class="page-subtitle">Peer-reviewed articles, preprints, and selected publications from Google Scholar.</p>
-                <div class="link-row">
-                    <a class="button-link" href="https://scholar.google.com/citations?user=FOPKTMYAAAAJ&hl=en&inst=3212728378801010220" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-                    <a class="button-link" href="https://orcid.org/0009-0009-7844-7869" target="_blank" rel="noopener noreferrer">ORCID</a>
-                </div>
-            </section>
+    <main id="main-content" class="wrap">
+        <h1>Publications</h1>
+        <p class="page-intro">Peer-reviewed articles and preprints, updated from <a href="https://scholar.google.com/citations?user=FOPKTMYAAAAJ&hl=en&inst=3212728378801010220" target="_blank" rel="noopener noreferrer">Google Scholar</a>. Also on <a href="https://orcid.org/0009-0009-7844-7869" target="_blank" rel="noopener noreferrer">ORCID</a>.</p>
 
-            <section class="content-section">
-                <div id="latest-pubs" class="publication-groups">
-                    <!-- AUTO-GENERATED:START -->
+        <div class="pub-tools" id="pub-tools" hidden>
+            <input id="pub-filter" type="search" placeholder="Filter by title, author or journal" aria-label="Filter publications" autocomplete="off">
+            <span class="pub-count" id="pub-count" aria-live="polite"></span>
+        </div>
+        <div id="latest-pubs" class="publication-groups">
+                    
+<!-- AUTO-GENERATED:START -->
                     <section class="publication-year-group">
                         <h2 class="publication-year">2026</h2>
                         <ol class="publication-list">
@@ -341,19 +334,76 @@
                         </ol>
                     </section>
                     <!-- AUTO-GENERATED:END -->
-                </div>
-            </section>
+        </div>
+    </main>
 
-        </main>
-
-        <footer class="site-footer">
-            <nav class="footer-nav" aria-label="Footer">
-                <a href="index.html">About</a>
-                <a href="research.html">Research</a>
-                <a href="publications.html">Publications</a>
-            </nav>
-            <p>&copy; 2026 Xiaoqing Liu</p>
-        </footer>
-    </div>
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>&copy; 2026 Xiaoqing Liu</span>
+            <a href="mailto:liuxiaoq1994@gmail.com">liuxiaoq1994@gmail.com</a>
+        </div>
+    </footer>
+    <script>
+    // The list above is written by scripts/update_scholar.py. This script only dresses it:
+    // the site owner's name in bold, the year dropped from a line that sits under its
+    // year heading, and a filter box with a live count.
+    (function () {
+        var items = Array.prototype.slice.call(document.querySelectorAll(".publication-item"));
+        var groups = Array.prototype.slice.call(document.querySelectorAll(".publication-year-group"));
+        items.forEach(function (li) {
+            var p = li.querySelector(".publication-authors");
+            if (!p) return;
+            var parts = p.textContent.split("Xiaoqing Liu");
+            if (parts.length < 2) return;
+            p.textContent = "";
+            parts.forEach(function (text, k) {
+                if (k) {
+                    var me = document.createElement("strong");
+                    me.textContent = "Xiaoqing Liu";
+                    p.appendChild(me);
+                }
+                p.appendChild(document.createTextNode(text));
+            });
+        });
+        groups.forEach(function (g) {
+            var heading = g.querySelector(".publication-year");
+            var year = heading ? heading.textContent.trim() : "";
+            if (!/^\d{4}$/.test(year)) return;
+            Array.prototype.forEach.call(g.querySelectorAll(".publication-meta"), function (m) {
+                var tail = " \u00b7 " + year;
+                var text = m.textContent.trim();
+                if (text.length > tail.length && text.slice(-tail.length) === tail) {
+                    m.textContent = text.slice(0, -tail.length);
+                }
+            });
+        });
+        var tools = document.getElementById("pub-tools");
+        var input = document.getElementById("pub-filter");
+        var count = document.getElementById("pub-count");
+        var texts = items.map(function (li) {
+            return ["publication-title", "publication-authors", "publication-meta"].map(function (c) {
+                var el = li.querySelector("." + c);
+                return el ? el.textContent : "";
+            }).join(" ").toLowerCase();
+        });
+        function apply() {
+            var q = input.value.trim().toLowerCase(), shown = 0;
+            items.forEach(function (li, k) {
+                var show = !q || texts[k].indexOf(q) > -1;
+                li.hidden = !show;
+                if (show) shown += 1;
+            });
+            groups.forEach(function (g) {
+                g.hidden = !g.querySelector(".publication-item:not([hidden])");
+            });
+            count.textContent = q ? shown + " of " + items.length + " publications" : items.length + " publications";
+        }
+        if (items.length) {
+            tools.hidden = false;
+            input.addEventListener("input", apply);
+            apply();
+        }
+    })();
+    </script>
 </body>
 </html>
